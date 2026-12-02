@@ -508,6 +508,99 @@ She joined Currency Partners in 2018 as Sales Director, where she helped acceler
     bio:     `Lisa is the Managing Director at Henley & Partners South Africa. Based in Cape Town, she is responsible for operations in South Africa and for expanding into Southern Africa. Her work includes advising direct clients on residence and citizenship programmes and ensuring applications are processed diligently within the applicable regulations.
 
 Lisa has extensive knowledge of residence and citizenship acquisition processes in these markets, and her solid legal background underpins the service she provides. As a South African national who also holds Australian and Austrian citizenship, she understands both the restraints of a limiting passport and the benefits of being a global citizen. She is a member of the Investment Migration Council.`
+  },
+  {
+    name:    "Charlotte Sargent",
+    role:    "Client Portfolio Manager",
+    company: "Natixis Investment Managers",
+    photo:   "charlotte-sargent.webp",
+    bio:     `Charlotte is engaged to support WCM Investment Management, communicating the firm's investment thinking while servicing its investors.
+
+Since beginning her investment career in 2016, Charlotte's experience includes a position as a Client Portfolio Manager at H2O Asset Management. She earned her BSc in Mathematics and Physics from Durham University.`
+  },
+  {
+    name:    "Eugene Visagie",
+    role:    "Director & Head of Strategy",
+    company: "Optimum Investment Group",
+    photo:   "eugene-visagie.webp",
+    bio:     `As Director and Head of Strategy at Optimum Investment Group, Eugene leads a team of professionals providing multi-asset investment solutions to a diverse range of clients. He has over 18 years of experience in financial services, with a strong background in portfolio management, manager research and asset allocation.
+
+Eugene started his career as a Lecturer in Statistics at the University of Stellenbosch, where he obtained his Master of Commerce degree in Financial Risk Management. He has extensive experience in financial markets and played an integral role in formulating regulations for hedge funds as chairperson of the ASISA Hedge Fund Standing Committee.
+
+He is a qualified Chartered Financial Analyst and a Certified Financial Risk Manager, and is passionate about delivering innovative, tailored investment solutions that meet the needs and objectives of the group's clients.`
+  },
+  {
+    name:    "Jonel Matthee Ferreira",
+    role:    "Chief Executive Officer",
+    company: "Cogence",
+    photo:   "jonel-matthee-ferreira.webp",
+    bio:     `Jonel has over 20 years of senior management experience in asset management, including more than a decade leading multi-managers. She joined Cogence from Sanlam Multi-Management in 2024 as CEO and CIO, after holding a similar role at Absa Multi-Management.
+
+She has an AMP from IMD Business School in Switzerland, an MBA from Vlerick Leuven Ghent Management School in Belgium, and a BCom (Hons) in Business Management and a BCom in Mathematics from the University of Stellenbosch.`
+  },
+  {
+    name:    "Karl Leinberger",
+    role:    "Chief Investment Officer",
+    company: "Coronation Fund Managers",
+    photo:   "karl-leinberger.webp",
+    bio:     `Karl is Chief Investment Officer and manages the Coronation Balanced Plus, Equity and SA Equity funds. He is also a co-manager of the Coronation Global Opportunities Equity Fund.
+
+He joined Coronation in 2000 and has 26 years' investment experience.`
+  },
+  {
+    name:    "Leigh Kohler",
+    role:    "Head of Strategic Investments & Manager Research",
+    company: "INN8 Invest",
+    photo:   "leigh-kohler.webp",
+    bio:     `Leigh joined INN8 Invest in 2020 as Head of DFM. His remit covers DFM and fund solutions for the independent financial adviser market and the Standard Bank Group, including Liberty.
+
+He started in the industry in 2003 at Glacier, where he held a number of roles including Head of Investment Administration, Head of Research and Head of Investment Solutions — a portfolio spanning Glacier Research, Glacier Manco and Glacier Invest. He joined Sanlam Multi-Manager in 2019 as Head of Business Solutions, continuing his work within the DFM under a broader mandate covering product, distribution, proposition and institutional business.
+
+He holds a BCom (Hons) and an MBA.`
+  },
+  {
+    name:    "Nicolas Nussbaum",
+    role:    "Managing Director, Head of Hedge Funds Investor Relations, EMEA",
+    company: "BlackRock",
+    photo:   "nicolas-nussbaum.webp",
+    bio:     `Nicolas is Head of BlackRock Hedge Funds Investor Relations in EMEA, within the Portfolio Management Group. In this newly created role, he and his team oversee and coordinate fundraising and product strategy for BlackRock's hedge fund and liquid alternative businesses across the full spectrum of clients — from pension funds, institutions and sovereign wealth funds to private banks, funds of hedge funds, and family offices and IFAs across Europe, the Middle East and Africa. He is also Head of the BlackRock Geneva office.
+
+Prior to taking up the role in 2024, Nicolas was a Managing Director in BlackRock Alternatives Specialists, responsible for the firm's hedge fund and liquid alternatives activities in EMEA, overseeing hedge fund sales and leading alternative fundraising across both hedge funds and private markets in Switzerland. Before extending his responsibilities across EMEA in January 2018, he was Head of Hedge Funds & Liquid Alternatives for Switzerland. Prior to joining the alternatives business in January 2015, he was Head of Retail Sales for Geneva and French-speaking Switzerland, covering private banks, international banking groups, IFAs and family offices.
+
+He holds a Master's degree in Finance and Economics from the HEC School of Business, University of Lausanne.`
+  },
+  {
+    name:    "Rademeyer Vermaak",
+    role:    "Head: Systematic Solutions",
+    company: "STANLIB Asset Management",
+    photo:   "rademeyer-vermaak.webp",
+    bio:     `Rademeyer joined STANLIB Systematic Solutions in December 2019 and leads the team across quantitative research, operational integrity, business strategy and distribution. He manages the full investment lifecycle, from strategy research and development through to portfolio construction and trading, and is the portfolio manager and researcher on STANLIB's top-performing multi-style equity fund.
+
+Rademeyer started his career as an electronic engineer before moving into financial services. Immediately prior to STANLIB he was head of quantitative research at Fairtree Asset Management and a portfolio manager on its multi-factor smart beta product suite.
+
+He holds an MEng in Electronic Engineering from the University of Pretoria and is a CFA charter holder. He finds the challenge of trying to outperform the market deeply stimulating, and is excited about STANLIB's adoption of new technologies and techniques.`
+  },
+  {
+    name:    "Roné Swanepoel",
+    role:    "Head of Distribution, South Africa",
+    company: "Morningstar Investment Management",
+    photo:   "rone-swanepoel.webp",
+    bio:     `Roné is Head of Distribution at Morningstar Investment Management South Africa, where she leads the firm's national client and distribution strategy, overseeing the consulting and flagship portfolio teams as well as business development and adviser engagement across the region.
+
+With more than a decade of experience in financial services, Roné has played a key role in shaping Morningstar's discretionary fund management and consulting proposition in South Africa. She works closely with financial adviser firms and institutional partners to deliver scalable investment solutions underpinned by Morningstar's global research and local expertise. Prior to joining Morningstar, she held roles in business development and investment consulting, gaining deep experience in discretionary fund management, adviser enablement and portfolio solutions.
+
+She holds the CFA designation and a BCom (Hons) with a double major in Financial Analysis and Financial Planning from the University of Stellenbosch.`
+  },
+  {
+    name:    "Victoria Reuvers",
+    role:    "Managing Director & Portfolio Manager",
+    company: "Point Capital",
+    photo:   "victoria-reuvers.webp",
+    bio:     `Victoria is a Managing Director and Portfolio Manager at Point Capital, where she leads investment strategy and oversees domestic and global portfolios. Her expertise spans asset allocation, manager selection and portfolio construction, and she is passionate about turning investment principles into practical outcomes for clients.
+
+At Point Capital she helps financial advisers build robust solutions by partnering with exceptional investment managers, diversifying thoughtfully, keeping costs sensible and thinking long term. She also works closely with advice firms on business growth, acquisitions and succession planning. Before joining Point Capital and WealthStrat, Victoria was Managing Director of Morningstar Investment Management South Africa, where she led the business and helped establish its local investment capability. She began her career at Standard Corporate and Merchant Bank in 2002 and has held senior roles across the investment landscape ever since.
+
+Victoria has a particular interest in the behavioural side of investing. She believes markets are driven by people as much as numbers, and that the best outcomes come from combining good process, sound judgement and a long-term perspective. She holds a Bachelor's degree in Finance from the University of Cape Town and has 23 years of experience in financial services.`
   }
 ];
 
@@ -816,13 +909,13 @@ Lisa has extensive knowledge of residence and citizenship acquisition processes 
   /* Choose a column count that divides the line-up evenly where possible, so
      no single card is left orphaned on its own row. Six goes 3 x 2 rather
      than 5 + 1; eight goes 4 x 2; ten goes 5 x 2.
-     Past a dozen or so the even-division rule starts working against us — 27
-     divides by 3, but three columns across a 1280px page makes each card
-     enormous. So above twelve we hold at five, dropping to four only when that
-     avoids stranding a single card, and accept a short final row. */
+     Past a dozen the even-division rule starts working against us — 27 divides
+     by 3 and 56 by 4, but those column counts across a 1280px page make the
+     cards enormous and the grid endless. So above twelve we simply hold at
+     five and centre the last card if it ends up alone. */
   const columnsFor = n => {
     if (n <= 5) return Math.max(n, 1);
-    if (n > 12) return (n % 5 === 1 && n % 4 !== 1) ? 4 : 5;
+    if (n > 12) return 5;
     for (const c of [5, 4, 3]) if (n % c === 0) return c;
     return 4;
   };

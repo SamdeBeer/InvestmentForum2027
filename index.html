@@ -307,7 +307,20 @@
   <div class="wrap">
     <p class="eyebrow rv">Speakers</p>
     <h2 class="section-title rv rv-d1" style="max-width:14ch">The Minds Behind<br>the Analysis</h2>
+
+    <div class="speaker-search rv rv-d2">
+      <label class="sr-only" for="speakerSearch">Search speakers by name or company</label>
+      <svg class="ss-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="speakerSearch" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Search by name or company">
+      <button class="ss-clear" id="speakerSearchClear" type="button" aria-label="Clear search" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="speaker-count" id="speakerCount" role="status" aria-live="polite"></p>
+
     <div class="speaker-grid" id="speakerGrid"></div>
+    <p class="speaker-empty" id="speakerEmpty" hidden>No speakers match that search.</p>
   </div>
 </section>
 

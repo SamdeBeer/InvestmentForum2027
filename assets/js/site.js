@@ -921,10 +921,10 @@ Victoria has a particular interest in the behavioural side of investing. She bel
   };
   const cols = columnsFor(ordered.length);
   grid.style.setProperty("--cols", cols);
-  /* Some counts strand one card whichever column count we pick (41 leaves a
-     remainder of one on both four and five). Centre it rather than leaving it
-     hanging off the left edge. */
-  const orphan = ordered.length % cols === 1 ? Math.ceil(cols / 2) : 0;
+
+  /* Accent-insensitive compare, so a search for "rone" matches Roné and
+     "andre" matches André. */
+  const fold = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
   ordered.forEach((sp, i) => {
     // { tba: true } renders a muted, non-clickable "to be announced" card
@@ -953,10 +953,58 @@ Victoria has a particular interest in the behavioural side of investing. She bel
         <span class="nm">${sp.name}</span>
         <span class="co">${[sp.role, sp.company].filter(Boolean).join(", ")}</span>
       </span>`;
-    if (orphan && i === ordered.length - 1) btn.style.gridColumn = String(orphan);
+    // haystack for the search box, built once rather than on every keystroke
+    btn.dataset.find = fold([sp.name, sp.role, sp.company].filter(Boolean).join(" "));
     btn.addEventListener("click", () => openLB(i));
     grid.appendChild(btn);
   });
+
+  /* ---------- speaker search ----------
+     Fifty-odd cards is past the point where scanning works, so filter on
+     name, role and company. Accents are folded, so "rone" finds Roné and
+     "andre" finds André. */
+  const sInput = $("#speakerSearch");
+  const sClear = $("#speakerSearchClear");
+  const sCount = $("#speakerCount");
+  const sEmpty = $("#speakerEmpty");
+  const cards  = () => $$(".speaker", grid);
+
+  function layout(visible) {
+    // the lone card on a short final row looks stranded hard left, so centre it
+    cards().forEach(c => { c.style.gridColumn = ""; });
+    if (visible.length > cols && visible.length % cols === 1) {
+      visible[visible.length - 1].style.gridColumn = String(Math.ceil(cols / 2));
+    }
+  }
+
+  function runSearch() {
+    const q = fold(sInput.value.trim());
+    const visible = [];
+    cards().forEach(c => {
+      const hit = !q || (c.dataset.find || "").includes(q);
+      c.classList.toggle("is-filtered", !hit);
+      // a card revealed by a search may never have crossed the observer
+      if (hit) { c.classList.add("in"); visible.push(c); }
+    });
+    layout(visible);
+    const n = visible.length, total = cards().length;
+    sCount.textContent = q
+      ? `${n} of ${total} ${n === 1 ? "speaker" : "speakers"}`
+      : `${total} speakers`;
+    sEmpty.hidden = n > 0;
+    sClear.hidden = !sInput.value;
+  }
+
+  if (sInput) {
+    sInput.addEventListener("input", runSearch);
+    sInput.addEventListener("keydown", e => {
+      if (e.key === "Escape" && sInput.value) { sInput.value = ""; runSearch(); }
+    });
+    sClear.addEventListener("click", () => {
+      sInput.value = ""; runSearch(); sInput.focus();
+    });
+    runSearch();
+  }
 
   /* ---------- lightbox ---------- */
   const lb = $("#lb"), lbPhoto = $("#lbPhoto");

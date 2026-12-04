@@ -630,6 +630,19 @@ He holds a bachelor's degree in economics with honours from Leicester University
     bio:     `Tarris serves as Business Development Lead at Luno, where he spearheads the firm's B2B expansion, institutional adoption, liquidity management and real-world payment partnerships across South Africa and the broader African market.
 
 Following Luno's acquisition of its Financial Service Provider licence from the FSCA, he has focused on onboarding corporate clients, integrating crypto tools for traditional financial advisers, and expanding merchant crypto payments.`
+  },
+  {
+    name:    "Chetan Ramlall",
+    role:    "Portfolio Manager: Systematic Solutions",
+    company: "STANLIB Asset Management",
+    photo:   "chetan-ramlall.webp",
+    bio:     `Chetan joined STANLIB Asset Management in March 2019, after three years as an electrical engineer in the FMCG industry, where he led multi-disciplinary engineering teams across several key projects before moving into asset management.
+
+He was responsible for driving quantitative research across multi-factor, multi-asset and indexation strategies in the Systematic Solutions team, before being promoted to Portfolio Manager across the systematic active equity fund range. Chetan is also involved in driving AI and machine learning initiatives at the firm.
+
+He holds an MPhil in Mathematical Finance from the University of Cape Town (with distinction) and a BSc (Hons) in Electrical Engineering from the University of KwaZulu-Natal, and has received numerous awards for academic achievement. His long-term goal is to be a multi-skilled researcher and portfolio manager who can combine academia, technology and data to solve challenging investment problems.
+
+Outside work his interests are outdoors — hiking, staying active and learning about science.`
   }
 ];
 

@@ -570,17 +570,6 @@ Prior to taking up the role in 2024, Nicolas was a Managing Director in BlackRoc
 He holds a Master's degree in Finance and Economics from the HEC School of Business, University of Lausanne.`
   },
   {
-    name:    "Rademeyer Vermaak",
-    role:    "Head: Systematic Solutions",
-    company: "STANLIB Asset Management",
-    photo:   "rademeyer-vermaak.webp",
-    bio:     `Rademeyer joined STANLIB Systematic Solutions in December 2019 and leads the team across quantitative research, operational integrity, business strategy and distribution. He manages the full investment lifecycle, from strategy research and development through to portfolio construction and trading, and is the portfolio manager and researcher on STANLIB's top-performing multi-style equity fund.
-
-Rademeyer started his career as an electronic engineer before moving into financial services. Immediately prior to STANLIB he was head of quantitative research at Fairtree Asset Management and a portfolio manager on its multi-factor smart beta product suite.
-
-He holds an MEng in Electronic Engineering from the University of Pretoria and is a CFA charter holder. He finds the challenge of trying to outperform the market deeply stimulating, and is excited about STANLIB's adoption of new technologies and techniques.`
-  },
-  {
     name:    "Roné Swanepoel",
     role:    "Head of Distribution, South Africa",
     company: "Morningstar Investment Management",
@@ -601,6 +590,46 @@ She holds the CFA designation and a BCom (Hons) with a double major in Financial
 At Point Capital she helps financial advisers build robust solutions by partnering with exceptional investment managers, diversifying thoughtfully, keeping costs sensible and thinking long term. She also works closely with advice firms on business growth, acquisitions and succession planning. Before joining Point Capital and WealthStrat, Victoria was Managing Director of Morningstar Investment Management South Africa, where she led the business and helped establish its local investment capability. She began her career at Standard Corporate and Merchant Bank in 2002 and has held senior roles across the investment landscape ever since.
 
 Victoria has a particular interest in the behavioural side of investing. She believes markets are driven by people as much as numbers, and that the best outcomes come from combining good process, sound judgement and a long-term perspective. She holds a Bachelor's degree in Finance from the University of Cape Town and has 23 years of experience in financial services.`
+  },
+  {
+    name:    "Jimmy Moyaha",
+    role:    "Host",
+    company: "The SAFM Market Update",
+    photo:   "jimmy-moyaha.webp",
+    bio:     `Jimmy is a seasoned entrepreneur and financial markets specialist with nearly a decade of active involvement in financial markets. Specialising in consulting and asset management, he focuses on alternative assets and private equity, where he leverages extensive industry insight to drive value and growth. With a career spanning roles in strategy and market expansion for numerous international firms, Jimmy has established himself as a key player in African financial services.
+
+Beyond his work in financial markets, Jimmy is an experienced speaker and moderator, having hosted major industry platforms including the Finance Magnates Africa Summit and the FSCA Financial Crime Symposium.
+
+He currently hosts The SAFM Market Update, South Africa's third largest business radio show, where he provides in-depth financial insight and analysis.`
+  },
+  {
+    name:    "John Lamb",
+    role:    "Equity Investment Director",
+    company: "Capital Group",
+    photo:   "john-lamb.webp",
+    bio:     `John is an investment specialist at Capital Group. He has nine years of industry experience and has been with Capital Group for six years. Prior to joining Capital, he worked as a strategic product management associate at BlackRock.
+
+He holds a bachelor's degree in economics and management from the University of Oxford and the Chartered Financial Analyst designation. John is based in London.`
+  },
+  {
+    name:    "Richard Carlyle",
+    role:    "Equity Investment Director & Portfolio Strategy Manager",
+    company: "Capital Group",
+    photo:   "richard-carlyle.webp",
+    bio:     `Richard is an equity Investment Director at Capital Group. He has 43 years of investment industry experience and has been with Capital Group for 20 years.
+
+Prior to joining Capital, he was head of equities for Henderson Investors. Before that he was a fund manager for Morgan Grenfell Asset Management, a pension fund manager for British Petroleum, and an analyst for Equity & Law Life Assurance Society.
+
+He holds a bachelor's degree in economics with honours from Leicester University.`
+  },
+  {
+    name:    "Tarris Arnold",
+    role:    "Business Development Lead",
+    company: "Luno",
+    photo:   "tarris-arnold.webp",
+    bio:     `Tarris serves as Business Development Lead at Luno, where he spearheads the firm's B2B expansion, institutional adoption, liquidity management and real-world payment partnerships across South Africa and the broader African market.
+
+Following Luno's acquisition of its Financial Service Provider licence from the FSCA, he has focused on onboarding corporate clients, integrating crypto tools for traditional financial advisers, and expanding merchant crypto payments.`
   }
 ];
 

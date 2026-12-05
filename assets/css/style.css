@@ -1173,7 +1173,9 @@ section{ position:relative; }
 .ag-title{ margin-bottom:15px; }
 .ag-plabel{ margin:16px 0 6px; }
 
-@media (max-width:1180px){
+/* lower bound matters: this block sits after the phone rules in the file, so
+   without it the two-column layout would win on a phone as well */
+@media (min-width:861px) and (max-width:1180px){
   /* not enough room for three columns once the page narrows */
   .ag-session{ grid-template-columns:120px minmax(0,1fr); }
   .ag-who{ grid-column:2; padding-top:4px; }

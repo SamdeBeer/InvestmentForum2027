@@ -1096,12 +1096,14 @@ Outside work his interests are outdoors — hiking, staying active and learning 
     }, { once: true });
   }
 
-  /* ---------- scroll reveals ---------- */
+  /* ---------- scroll reveals ----------
+     A fractional threshold cannot be met by an element taller than the
+     viewport divided by that fraction, so trigger on the first pixel. */
   const io = new IntersectionObserver((entries) => {
     entries.forEach(en => {
       if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
   $$(".rv").forEach(el => io.observe(el));
 
 })();

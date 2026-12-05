@@ -926,3 +926,404 @@ section{ position:relative; }
 
 /* focus visibility */
 :focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; border-radius:2px; }
+
+
+/* =========================================================
+   AGENDA
+   ========================================================= */
+.ag-intro{ max-width:62ch; color:var(--ink-60); margin:0 0 34px; }
+.ag-city{
+  display:inline-block; vertical-align:2%;
+  font-family:var(--f-mono); font-size:9px; font-weight:700; letter-spacing:.14em;
+  color:var(--navy-deep); background:var(--cyan);
+  padding:2px 5px; border-radius:2px; margin-left:6px;
+}
+.ag-intro .ag-city{ margin:0 2px; }
+
+/* day switch */
+.ag-days{ display:flex; gap:10px; margin:0 0 40px; flex-wrap:wrap; }
+.ag-day{
+  flex:1 1 260px; text-align:left; cursor:pointer;
+  padding:16px 22px; border-radius:3px;
+  background:rgba(10,16,54,.55); border:1px solid rgba(3,237,250,.18);
+  transition:background .3s var(--ease), border-color .3s var(--ease);
+}
+.ag-day .dn{
+  display:block; font-size:19px; font-weight:800; letter-spacing:-.01em; color:#fff;
+}
+.ag-day .dd{
+  display:block; margin-top:5px;
+  font-family:var(--f-mono); font-size:10px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-40);
+}
+/* keep each city and its date together; break only between the two */
+.ag-day .dd .nw{ white-space:nowrap; }
+.ag-day .dd .dot{ padding:0 10px; opacity:.6; }
+@media (max-width:860px){
+  /* one line each rather than a mid-phrase break */
+  .ag-day .dd .nw{ display:block; }
+  .ag-day .dd .nw + .nw{ margin-top:3px; }
+  .ag-day .dd .dot{ display:none; }
+}
+.ag-day:hover{ border-color:rgba(3,237,250,.4); }
+.ag-day.on{ background:rgba(3,237,250,.1); border-color:var(--cyan); }
+.ag-day.on .dn{ color:var(--cyan); }
+.ag-day.on .dd{ color:var(--ink-60); }
+
+/* rows */
+.ag-row{
+  display:grid; grid-template-columns:120px minmax(0,1fr);
+  gap:clamp(16px,2.2vw,30px);
+  padding:24px 0; border-top:1px solid rgba(255,255,255,.09);
+}
+/* full-width sessions carry their speakers in a dedicated right column, so the
+   talking points keep a comfortable measure instead of running the full width */
+.ag-session{ grid-template-columns:120px minmax(0,1fr) clamp(210px,19vw,272px); }
+.ag-who{ padding-top:3px; }
+.ag-who .ag-person.is-tbc{ padding-left:54px; }
+.ag-who .ag-people{ flex-direction:column; gap:14px; }
+.ag-who .ag-plabel{ margin:16px 0 7px; }
+.ag-row:first-of-type{ border-top:0; }
+.ag-time{ padding-top:2px; }
+.ag-t{
+  display:block; font-family:var(--f-mono); font-size:15px; font-weight:700;
+  letter-spacing:.06em; color:var(--cyan);
+}
+.ag-dur,.ag-turn{
+  display:block; margin-top:4px;
+  font-family:var(--f-mono); font-size:10px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-40);
+}
+.ag-turn{ color:rgba(255,255,255,.3); }
+
+.ag-title{
+  font-size:clamp(1.02rem,1.5vw,1.2rem); font-weight:700; line-height:1.3;
+  letter-spacing:-.01em; margin:0 0 12px; color:#fff;
+}
+.ag-bullets{ list-style:none; margin:0 0 14px; padding:0; max-width:74ch; }
+.ag-bullets li{
+  position:relative; padding-left:17px; margin-bottom:7px;
+  font-size:.92rem; line-height:1.62; color:var(--ink-60);
+}
+.ag-bullets li::before{
+  content:""; position:absolute; left:0; top:.62em;
+  width:5px; height:5px; background:var(--cyan); opacity:.55; border-radius:50%;
+}
+
+/* people */
+.ag-people{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:14px 30px; }
+.ag-person{ min-width:0; }
+.ag-nm{ display:block; font-size:.88rem; font-weight:700; color:#fff; white-space:nowrap; }
+/* companies used to be cyan mono caps, which fought the times for attention.
+   Cyan now means "time" and nothing else. */
+.ag-co{ display:block; margin-top:1px; font-size:.78rem; line-height:1.3; color:var(--ink-40); }
+.ag-person.is-tbc .ag-nm{ color:var(--ink-40); font-weight:400; font-style:italic; }
+.ag-plabel{
+  margin:13px 0 5px;
+  font-family:var(--f-mono); font-size:9px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--ink-40);
+}
+
+/* breaks */
+.ag-break{ padding:15px 0; }
+.ag-break .ag-t{ color:var(--ink-40); font-weight:400; }
+.ag-bt{
+  margin:1px 0 0;
+  font-family:var(--f-mono); font-size:11px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--ink-40);
+}
+.ag-break.is-anchor .ag-t,.ag-break.is-anchor .ag-bt{ color:var(--coral-text); }
+
+/* parallel + breakaway columns */
+.ag-grouplabel{
+  margin:38px 0 0;
+  font-family:var(--f-mono); font-size:11px; font-weight:700; letter-spacing:.26em;
+  text-transform:uppercase; color:var(--cyan);
+}
+.ag-cols{ display:grid; gap:clamp(12px,1.5vw,22px); min-width:0; }
+.ag-p2 .ag-cols{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+.ag-p5 .ag-cols{ grid-template-columns:repeat(5,minmax(0,1fr)); }
+.ag-head{ padding:16px 0 10px; border-top:0; }
+.ag-venue{
+  font-family:var(--f-mono); font-size:10px; font-weight:700; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--ink-40);
+  padding-bottom:9px; border-bottom:1px solid rgba(3,237,250,.22);
+}
+.ag-col{
+  min-width:0; padding:17px 18px; border-radius:3px;
+  background:rgba(10,16,54,.5); border:1px solid rgba(255,255,255,.07);
+}
+.ag-ct{
+  font-size:.95rem; font-weight:700; line-height:1.34; margin:0 0 11px; color:#fff;
+}
+.ag-ct.is-tbc{ color:var(--ink-40); font-weight:400; font-style:italic; }
+.ag-p5 .ag-ct{ font-size:.86rem; }
+.ag-p5 .ag-nm{ font-size:.84rem; }
+.ag-split .ag-bullets li{ font-size:.86rem; }
+
+.ag-foot{
+  margin:46px 0 0;
+  font-family:var(--f-mono); font-size:10px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--ink-40);
+}
+
+/* five chapter cards under About */
+.chapters{ margin-top:clamp(56px,6vw,86px); }
+.ch-eyebrow{
+  font-family:var(--f-mono); font-size:11px; font-weight:700; letter-spacing:.26em;
+  text-transform:uppercase; color:var(--cyan); margin:0 0 22px;
+}
+.ch-grid{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(12px,1.5vw,20px); }
+.ch-card{
+  padding:22px 20px 24px; border-radius:3px;
+  background:rgba(10,16,54,.5); border:1px solid rgba(3,237,250,.16);
+  transition:border-color .35s var(--ease), background .35s var(--ease);
+}
+.ch-card:hover{ border-color:rgba(3,237,250,.42); background:rgba(10,16,54,.78); }
+.ch-n{
+  font-family:var(--f-mono); font-size:22px; font-weight:700; line-height:1;
+  color:var(--cyan); margin:0 0 14px;
+}
+.ch-t{ font-size:.97rem; font-weight:700; line-height:1.28; margin:0 0 9px; color:#fff; }
+.ch-b{ font-size:.84rem; line-height:1.58; color:var(--ink-60); margin:0; }
+
+@media (max-width:1180px){
+  .ag-b5{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .ch-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:860px){
+  /* the time column is wider than the content it holds once things stack */
+  .ag-row,.ag-session{ grid-template-columns:minmax(0,1fr); gap:12px; padding:22px 0; }
+  .ag-who .ag-people{ flex-direction:row; flex-wrap:wrap; gap:14px 26px; }
+  .ag-time{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .ag-dur,.ag-turn{ margin-top:0; }
+  .ag-p2 .ag-cols,.ag-b5{ grid-template-columns:minmax(0,1fr); }
+  .ag-brow{ padding:22px 0; }
+  .ag-head{ display:none; }
+  /* in a column flex container, flex-grow:1 stretches each button to fill */
+  .ag-days{ flex-direction:column; }
+  .ag-day{ flex:0 0 auto; padding:14px 18px; }
+  .ag-break{ padding:16px 0; }
+  .ag-break .ag-body{ margin-top:-4px; }
+  .ch-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:520px){ .ch-grid{ grid-template-columns:minmax(0,1fr); } }
+
+/* speaker thumbnails */
+.ag-person{ display:flex; align-items:center; gap:10px; min-width:0; }
+.ag-ptxt{ min-width:0; }
+.ag-av{
+  flex:none; width:44px; height:44px; border-radius:50%; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(155deg,#1b2a72,#0d1440);
+  border:1px solid rgba(3,237,250,.3);
+}
+.ag-av img{ width:100%; height:100%; object-fit:cover; display:block; }
+.ag-av.is-mono{
+  font-family:var(--f-mono); font-size:13px; font-weight:700; letter-spacing:.04em;
+  color:var(--cyan); border-style:dashed; border-color:rgba(3,237,250,.28);
+}
+/* unconfirmed entries have no avatar, so indent them to the same text column
+   as the named speakers rather than letting them hang left */
+.ag-person.is-tbc{ padding-left:54px; }
+.ag-b5 .ag-person.is-tbc{ padding-left:44px; }
+.ag-people{ gap:12px 24px; }
+.ag-p5 .ag-av{ width:34px; height:34px; }
+.ag-p5 .ag-av.is-mono{ font-size:11px; }
+.ag-p5 .ag-people{ gap:10px 14px; }
+@media (max-width:860px){ .ag-av{ width:40px; height:40px; } }
+
+/* ---- tightened pass -------------------------------------------------- */
+
+.ag-more{ margin-top:14px; }
+.ag-mbtn{
+  display:inline-flex; align-items:center; gap:7px; padding:0; cursor:pointer;
+  background:none; border:0;
+  font-family:var(--f-mono); font-size:10px; letter-spacing:.17em;
+  text-transform:uppercase; color:var(--ink-40);
+  transition:color .25s var(--ease);
+}
+.ag-mbtn:hover{ color:var(--cyan); }
+.ag-mbtn .chev{ width:12px; height:12px; transition:transform .3s var(--ease); }
+.ag-mbtn[aria-expanded="true"]{ color:var(--cyan); }
+.ag-mbtn[aria-expanded="true"] .chev{ transform:rotate(90deg); }
+.ag-bullets{ margin:0 0 2px; }
+
+/* breakaways run full width so five rooms still get usable card widths */
+.ag-brow{ padding:26px 0; border-top:1px solid rgba(255,255,255,.09); }
+.ag-bhead{ display:flex; align-items:baseline; gap:14px; margin:0 0 16px; }
+.ag-bhead .ag-dur,.ag-bhead .ag-turn{ margin-top:0; }
+.ag-b5{ grid-template-columns:repeat(5,minmax(0,1fr)); }
+.ag-room{
+  margin:0 0 9px;
+  font-family:var(--f-mono); font-size:9px; font-weight:700; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--cyan); opacity:.75;
+}
+.ag-b5 .ag-ct{ font-size:.87rem; line-height:1.32; }
+.ag-b5 .ag-nm{ font-size:.8rem; white-space:normal; }
+.ag-b5 .ag-av{ width:34px; height:34px; }
+.ag-b5 .ag-people{ gap:11px 12px; }
+.ag-b5 .ag-co{ font-size:.72rem; }
+.ag-b5 .ag-col{ padding:15px 14px; }
+.ag-col{ display:flex; flex-direction:column; }
+.ag-col .ag-more{ margin-top:auto; padding-top:13px; }
+
+/* steadier rhythm: sessions all sit on the same vertical beat */
+.ag-session,.ag-split{ padding:30px 0; }
+.ag-title{ margin-bottom:15px; }
+.ag-plabel{ margin:16px 0 6px; }
+
+@media (max-width:1180px){
+  /* not enough room for three columns once the page narrows */
+  .ag-session{ grid-template-columns:120px minmax(0,1fr); }
+  .ag-who{ grid-column:2; padding-top:4px; }
+  .ag-who .ag-people{ flex-direction:row; flex-wrap:wrap; gap:14px 28px; }
+}
+
+/* agenda speakers open the same bio card as the speakers grid */
+.ag-plink{
+  display:flex; align-items:center; gap:10px; width:100%;
+  padding:0; background:none; border:0; text-align:left; cursor:pointer;
+  border-radius:40px;
+  transition:opacity .25s var(--ease);
+}
+.ag-plink .ag-av{ transition:border-color .25s var(--ease), transform .25s var(--ease); }
+.ag-plink:hover .ag-av{ border-color:var(--cyan); transform:scale(1.06); }
+.ag-plink:hover .ag-nm{ color:var(--cyan); }
+.ag-plink:focus-visible{ outline:2px solid var(--cyan); outline-offset:4px; }
+.ag-nm{ transition:color .25s var(--ease); }
+
+/* download button, sitting alongside the two day tabs */
+.ag-pdf{
+  flex:0 0 auto; display:flex; flex-direction:column; justify-content:center; gap:4px;
+  padding:16px 22px; border-radius:3px; cursor:pointer; text-align:left;
+  background:rgba(10,16,54,.55); border:1px dashed rgba(3,237,250,.3);
+  transition:border-color .3s var(--ease), background .3s var(--ease);
+}
+.ag-pdf svg{ width:17px; height:17px; color:var(--cyan); margin-bottom:2px; }
+.ag-pdf .pn{ font-size:14px; font-weight:700; color:#fff; }
+.ag-pdf .pd{
+  font-family:var(--f-mono); font-size:9px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-40);
+}
+.ag-pdf:hover{ border-color:var(--cyan); background:rgba(3,237,250,.08); }
+.ag-pdf:focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; }
+.ag-pdf.is-busy{ opacity:.55; pointer-events:none; }
+.ag-pdf.is-busy .pd::after{ content:" — preparing"; }
+
+/* print-only furniture, hidden on screen */
+.ag-printhead,.ag-printday,.ag-printfoot{ display:none; }
+
+/* =========================================================
+   PRINT — the agenda only, dark on white
+   Generated from the live page at the moment of printing, so it cannot
+   fall out of step with the site.
+   ========================================================= */
+@media print{
+  @page{ size:A4; margin:14mm 13mm 16mm; }
+
+  html,body,section,#agenda,.sec,.wrap{ background:#fff !important; color:#1a1a1a !important; }
+  body{ font-size:10pt; }
+  /* section backdrops and scrims paint over the page otherwise */
+  .sec-bg,.sec-scrim,.sec-slide,.hero-bg,.hero-scrim,.hero-grid{ display:none !important; }
+
+  /* everything except the agenda */
+  .datebar,.nav,.mobile-menu,.hero,.ticker,#about,#speakers,#archive,#cpd,
+  #contact,.footer,.site-footer,.hairline,.progress,.lb,.scroll-hint,.hero-dots{
+    display:none !important;
+  }
+  .sec{ padding:0 !important; }
+  .wrap{ max-width:none !important; padding:0 !important; }
+  /* reveal animations must not leave print blank */
+  .rv{ opacity:1 !important; transform:none !important; }
+
+  /* both days print, whichever tab is open on screen */
+  .ag-table[hidden]{ display:block !important; }
+  .ag-days,.ag-pdf,.ag-intro,.section-title,.ag-foot{ display:none !important; }
+  .ag-printfoot{
+    display:block; margin:7mm 0 0; padding-top:3.5mm;
+    border-top:1pt solid #c9ccd6; break-inside:avoid;
+  }
+  .pf-lab{
+    margin:0 0 2mm;
+    font-family:var(--f-mono); font-size:7.2pt; letter-spacing:.16em;
+    text-transform:uppercase; color:#5a6170;
+  }
+  .pf-logo{ display:block; width:38mm; height:auto; }
+
+  .ag-printhead{
+    display:flex; align-items:flex-end; justify-content:space-between; gap:10mm;
+    margin:0 0 5mm; padding-bottom:3.5mm; border-bottom:1.6pt solid #232459;
+  }
+  .ph-logo{ width:52mm; height:auto; }
+  .ph-theme{ width:62mm; height:auto; }
+
+  .ag-printday{
+    display:block; margin:0 0 3.5mm; padding:2mm 0 1.6mm;
+    font-size:10.5pt; font-weight:800; color:#232459;
+    border-bottom:1pt solid #c9ccd6;
+  }
+  #agDay2{ break-before:page; padding-top:2mm; }
+
+  /* rows */
+  .ag-row,.ag-brow{ border-top:1px solid #dfe1e8 !important; padding:3mm 0 !important;
+                    break-inside:avoid; }
+  /* .ag-session also matches .ag-row, so it must come second to win */
+  .ag-row{ grid-template-columns:20mm minmax(0,1fr) !important; gap:5mm !important; }
+  .ag-session{ grid-template-columns:20mm minmax(0,1fr) 48mm !important; }
+  /* the narrow-screen fallback also matches an A4 page, so re-assert column 3 */
+  .ag-who{ grid-column:3 !important; padding-top:0 !important; }
+  .ag-who .ag-people{ flex-direction:column !important; gap:2.5mm !important; }
+  /* ONE TYPE SCALE.
+     Headings and speaker names 8.5pt bold; descriptions and companies 7.5pt.
+     These need !important: the screen rules for the breakaway grid are more
+     specific (.ag-b5 .ag-ct beats .ag-ct), so without it those titles print
+     larger than everything else on the page. */
+  .ag-t{ font-size:8.5pt !important; font-weight:700; color:#232459 !important; }
+  .ag-title,.ag-ct,.ag-b5 .ag-ct{
+    font-size:8.5pt !important; font-weight:700; color:#232459 !important;
+    line-height:1.3 !important; margin-bottom:1.6mm !important;
+  }
+  .ag-nm,.ag-b5 .ag-nm{ font-size:8.5pt !important; font-weight:700; color:#232459 !important; }
+  .ag-co,.ag-b5 .ag-co{ font-size:7.5pt !important; font-weight:400; color:#6a7180 !important; }
+  .ag-bullets li{ font-size:7.5pt !important; line-height:1.42; color:#3b414f !important;
+                  margin-bottom:1mm; padding-left:3.4mm; }
+  /* Browsers print with background graphics OFF by default, so the screen's
+     background-colour dot disappears. Use a real character instead. */
+  .ag-bullets li::before{
+    content:"\2022"; background:none !important; border-radius:0;
+    width:auto; height:auto; top:0; left:0;
+    color:#232459; font-size:8pt; line-height:1.42;
+  }
+  /* card fills are background graphics too — use a rule instead */
+  .ag-col{ background:none !important; border:0 !important;
+           border-left:1.2pt solid #c9ccd6 !important;
+           padding:0 0 0 3mm !important; }
+  .ag-bt{ color:#6a7180 !important; font-size:7.2pt; }
+  .ag-plabel,.ag-room,.ag-venue,.ag-grouplabel{ color:#6a7180 !important; font-size:6.6pt; }
+  .ag-grouplabel{ font-size:7.6pt; margin-top:4.5mm !important; break-after:avoid; }
+  .ag-bhead{ break-after:avoid; }
+  .ag-venue{ border-bottom-color:#c9ccd6 !important; }
+  .ag-bt{ color:#6a7180 !important; font-size:7.2pt; }
+  .ag-break{ padding:2mm 0 !important; }
+  .ag-break .ag-t{ color:#8a90a0 !important; }
+  .ag-break.is-anchor .ag-t,.ag-break.is-anchor .ag-bt{ color:#131f5b !important; }
+
+  /* cards */
+  .ag-col{ break-inside:avoid; }
+  .ag-ct{ color:#232459 !important; font-size:8.6pt; }
+  .ag-b5{ grid-template-columns:repeat(5,minmax(0,1fr)) !important; }
+  /* a 9mm disc eats a third of a 33mm room column — names need the width more */
+
+
+  /* no portraits on the printed agenda — name and company only */
+  .ag-av{ display:none !important; }
+  .ag-person,.ag-plink{ padding-left:0 !important; gap:0 !important; }
+  .ag-person.is-tbc{ padding-left:0 !important; }
+  .ag-plink{ cursor:auto; }
+  /* a filled chip is a background graphic, which most print dialogs drop */
+  .ag-city{
+    background:none !important; color:#232459 !important;
+    border:0.6pt solid #232459; padding:0.4mm 1mm; margin-left:1.5mm;
+  }
+}

@@ -834,87 +834,6 @@ Outside work his interests are outdoors — hiking, staying active and learning 
   });
   $$("a", menu).forEach(a => a.addEventListener("click", closeMenu));
 
-  /* ---------- key subject matter ---------- */
-  const kmItems = $$(".km-item");
-  const kmNum = $("#kmNum"), kmTitle = $("#kmTitle"), kmText = $("#kmText"), kmPanel = $("#kmPanel");
-  // must match the stacked-layout breakpoint in style.css
-  const isMobile = () => window.matchMedia("(max-width:1080px)").matches;
-
-  /* backdrop images, one per chapter — preloaded, then cross-faded on select */
-  const kmSlides = $$(".sec-slide", $("#kmBg") || document.createElement("div"));
-  kmSlides.forEach(s => {
-    const url = srcFor(s);
-    const img = new Image();
-    img.onload  = () => { s.style.backgroundImage = `url("${url}")`; };
-    img.onerror = () => { s.style.backgroundImage = `url("${s.dataset.src}")`; };
-    img.src = url;
-  });
-  function setChapterImage(i) {
-    kmSlides.forEach((s, n) => {
-      if (n === i) {
-        s.classList.remove("on");
-        void s.offsetWidth;                // restart the slow drift
-        s.classList.add("on");
-      } else {
-        s.classList.remove("on");
-      }
-    });
-  }
-  setChapterImage(0);
-
-  function setChapter(i) {
-    const item = kmItems[i];
-    const already = item.classList.contains("on");
-    setChapterImage(i);
-
-    if (isMobile()) {
-      kmItems.forEach((it, n) => {
-        const body = $(".km-body", it), btn = $(".km-btn", it);
-        const open = n === i && !already;
-        it.classList.toggle("on", open);
-        btn.setAttribute("aria-expanded", String(open));
-        body.style.height = open ? $(".km-body-inner", it).offsetHeight + "px" : "0px";
-      });
-      return;
-    }
-
-    kmItems.forEach((it, n) => {
-      it.classList.toggle("on", n === i);
-      $(".km-btn", it).setAttribute("aria-expanded", String(n === i));
-      $(".km-body", it).style.height = "0px";
-    });
-
-    kmNum.textContent   = String(i + 1).padStart(2, "0");
-    kmTitle.textContent = $(".ttl", item).textContent;
-    kmText.textContent  = $(".km-body-inner", item).textContent.trim();
-
-    kmPanel.classList.remove("km-fade");
-    void kmPanel.offsetWidth;
-    kmPanel.classList.add("km-fade");
-  }
-
-  kmItems.forEach((it, i) => $(".km-btn", it).addEventListener("click", () => setChapter(i)));
-
-  let lastMobile = isMobile();
-  window.addEventListener("resize", () => {
-    const now = isMobile();
-    if (now !== lastMobile) {
-      lastMobile = now;
-      kmItems.forEach(it => { $(".km-body", it).style.height = "0px"; });
-      if (!now) setChapter(0);
-      else kmItems.forEach((it, n) => it.classList.toggle("on", n === 0));
-    } else if (now) {
-      const open = kmItems.find(it => it.classList.contains("on"));
-      if (open) $(".km-body", open).style.height = $(".km-body-inner", open).offsetHeight + "px";
-    }
-  });
-  if (isMobile()) {
-    kmItems.forEach((it, n) => {
-      it.classList.toggle("on", n === 0);
-      $(".km-body", it).style.height = n === 0 ? $(".km-body-inner", it).offsetHeight + "px" : "0px";
-    });
-  }
-
   /* ---------- speakers ---------- */
   const PLACEHOLDER = `<svg class="ph" viewBox="0 0 100 110" fill="currentColor" aria-hidden="true">
       <circle cx="50" cy="34" r="21"/>
@@ -1185,4 +1104,64 @@ Outside work his interests are outdoors — hiking, staying active and learning 
   }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
   $$(".rv").forEach(el => io.observe(el));
 
+})();
+
+
+/* =========================================================
+   AGENDA
+   Day switch, speaker bios, and the print-to-PDF button.
+   Kept outside the main IIFE above: it only touches #agenda, and the one
+   thing it borrows from the speakers grid — the bio lightbox — it reaches
+   by clicking that card rather than by sharing state.
+   ========================================================= */
+(function () {
+  var tabs = [document.getElementById("agTab1"), document.getElementById("agTab2")];
+  var pans = [document.getElementById("agDay1"), document.getElementById("agDay2")];
+  if (!tabs[0] || !pans[0]) return;
+
+  function show(i) {
+    tabs.forEach(function (t, n) {
+      t.classList.toggle("on", n === i);
+      t.setAttribute("aria-selected", String(n === i));
+    });
+    pans.forEach(function (p, n) { p.hidden = n !== i; });
+    pans[i].classList.add("in");
+  }
+  tabs.forEach(function (t, i) { t.addEventListener("click", function () { show(i); }); });
+
+  /* The PDF is produced by the browser from the live page, so it is current by
+     construction — there is no stored file to regenerate when the agenda
+     changes. Avatars are lazy-loaded and a browser prints only what has
+     loaded, so force them in first or the PDF comes out full of blanks. */
+  var pdf = document.getElementById("agPdf");
+  if (pdf) pdf.addEventListener("click", function () {
+    var imgs = [].slice.call(document.querySelectorAll("#agenda .ag-av img"));
+    var pending = imgs.filter(function (i) { return !i.complete || !i.naturalWidth; });
+    if (!pending.length) { window.print(); return; }
+    pdf.classList.add("is-busy");
+    var left = pending.length, done = false;
+    function go() { if (done) return; done = true; pdf.classList.remove("is-busy"); window.print(); }
+    pending.forEach(function (i) {
+      i.loading = "eager";
+      var tick = function () { if (--left <= 0) go(); };
+      i.addEventListener("load", tick, { once: true });
+      i.addEventListener("error", tick, { once: true });
+      if (!i.getAttribute("src")) tick();
+    });
+    setTimeout(go, 4000);
+  });
+
+  /* Reuse the speakers grid's own lightbox rather than rebuilding it. A
+     programmatic .click() does not move focus, so Escape still returns the
+     reader to the agenda row they came from. */
+  document.querySelectorAll(".ag-plink").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var want = btn.getAttribute("data-sp");
+      var card = [].find.call(document.querySelectorAll("#speakerGrid .speaker"), function (c) {
+        var n = c.querySelector(".nm");
+        return n && n.textContent.trim() === want;
+      });
+      if (card) card.click();
+    });
+  });
 })();

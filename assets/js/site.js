@@ -607,7 +607,7 @@ He currently hosts The SAFM Market Update, South Africa's third largest business
     role:    "Equity Investment Director",
     company: "Capital Group",
     photo:   "john-lamb.webp",
-    bio:     `John is an investment specialist at Capital Group. He has nine years of industry experience and has been with Capital Group for six years. Prior to joining Capital, he worked as a strategic product management associate at BlackRock.
+    bio:     `John is an equity investment director at Capital Group. He has 10 years of industry experience and has been with Capital Group for 7 years. Prior to joining Capital, John worked as a strategic product management associate at BlackRock.
 
 He holds a bachelor's degree in economics and management from the University of Oxford and the Chartered Financial Analyst designation. John is based in London.`
   },
@@ -616,11 +616,11 @@ He holds a bachelor's degree in economics and management from the University of 
     role:    "Equity Investment Director & Portfolio Strategy Manager",
     company: "Capital Group",
     photo:   "richard-carlyle.webp",
-    bio:     `Richard is an equity Investment Director at Capital Group. He has 43 years of investment industry experience and has been with Capital Group for 20 years.
+    bio:     `Richard is an equity investment director at Capital Group. He has 44 years of investment industry experience and has been with Capital Group for 20 years.
 
-Prior to joining Capital, he was head of equities for Henderson Investors. Before that he was a fund manager for Morgan Grenfell Asset Management, a pension fund manager for British Petroleum, and an analyst for Equity & Law Life Assurance Society.
+Prior to joining Capital, Richard was head of equities for Henderson Investors. Before that he was a fund manager for Morgan Grenfell Asset Management, a pension fund manager for British Petroleum, and an analyst for Equity & Law Life Assurance Society.
 
-He holds a bachelor's degree in economics with honours from Leicester University.`
+He holds a bachelor's degree in economics with honours from Leicester University. Richard is based in London.`
   },
   {
     name:    "Tarris Arnold",
@@ -643,6 +643,50 @@ He was responsible for driving quantitative research across multi-factor, multi-
 He holds an MPhil in Mathematical Finance from the University of Cape Town (with distinction) and a BSc (Hons) in Electrical Engineering from the University of KwaZulu-Natal, and has received numerous awards for academic achievement. His long-term goal is to be a multi-skilled researcher and portfolio manager who can combine academia, technology and data to solve challenging investment problems.
 
 Outside work his interests are outdoors — hiking, staying active and learning about science.`
+  },
+  {
+    name:    "Carl Chetty",
+    role:    "Head of Investment Proposition",
+    company: "Equilibrium Investment Management",
+    photo:   "carl-chetty.webp",
+    bio:     `Carl re-joined Equilibrium Investment Management in June 2025 as Head of Investment Proposition, after serving as a portfolio manager in the team from 2017 to 2021. He is responsible for continually evolving the firm's discretionary fund management proposition to meet the needs of advisers and investors, and is also a portfolio manager on various client investment portfolios.
+
+Carl has 13 years' investment experience, having previously held analyst, portfolio management and business development roles at Citadel Wealth Management, Hollard Investments, Momentum Investment Consulting and STANLIB Multi-Manager.
+
+He has a BBusSci (Hons) degree from UCT and is a CFA charter holder.`
+  },
+  {
+    name:    "Florbela Yates",
+    role:    "Head",
+    company: "Equilibrium Investment Management",
+    photo:   "florbela-yates.webp",
+    bio:     `Florbela began her career in November 1993 as a consultant with Alexander Forbes in the health care division. She spent six years there before transferring to Investment Solutions as a senior marketing executive. After 13 years with the group, she joined RMB International as the company's head of institutional business in South Africa.
+
+She then joined STANLIB Multi-Manager, where she was involved in growing institutional assets, product development and institutional reporting, before joining Hollard Investments as an investment specialist consultant to the company's investment team for three years.
+
+Since January 2017, Florbela has been head of Equilibrium — previously Momentum Investment Consulting — an independent discretionary fund manager in the Momentum Metropolitan group. She has a BCom (Economics, Business Finance and Marketing) degree and is a CFP professional.`
+  },
+  {
+    name:    "Menzi Lukhele",
+    role:    "Deputy CEO & Executive Head of Business Development",
+    company: "Taquanta",
+    photo:   "menzi-lukhele.webp",
+    bio:     `Menzi has nearly 20 years of experience in financial services across banking and investment management. He most recently departed as a Managing Director from Citigroup's Corporate & Investment Banking business in New York, where he owned institutional relationship management — advising a portfolio of Fortune 500 corporate clients on strategic corporate finance objectives, and delivering Citi's value proposition across capital markets, lending, risk management, securities services, trade and transaction banking.
+
+Menzi previously worked with Taquanta between 2016 and 2019 as Head of Development, responsible for relationships with institutional investors and asset allocators, where he drove the firm's assets under management growth and client retention strategies.
+
+Alongside the business development function, he now sits on the Executive Committee, helping manage the business and drive organisational strategy. He holds an MBA from the University of Cape Town's Graduate School of Business and a BA from Connecticut College, where he studied Economics, International Relations and Applied Statistics.`
+  },
+  {
+    name:    "Michael Temple",
+    role:    "Portfolio Manager",
+    company: "Prescient Investment Management",
+    photo:   "michael-temple.webp",
+    bio:     `Michael joined Prescient in August 2020 through the Prescient Graduate Programme. By February 2021 he had moved into a permanent position within the Investment Team as a Quantitative Analyst, where he played a key role in supporting the Chief Investment Officer with the formulation, development and implementation of investment strategies.
+
+In November 2024 Michael moved into a more specialised role within the Cash and Income team, continuing as a Quantitative Analyst, and in October 2026 he was appointed Portfolio Manager.
+
+Michael has been in the industry for six years. He holds a BSc (Hons) in Economics and Finance from the University of London and is a CFA charter holder.`
   }
 ];
 

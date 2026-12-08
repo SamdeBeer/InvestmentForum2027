@@ -593,14 +593,14 @@ Victoria has a particular interest in the behavioural side of investing. She bel
   },
   {
     name:    "Jimmy Moyaha",
-    role:    "Host",
+    role:    "Financial Markets Specialist",
     company: "The SAFM Market Update",
     photo:   "jimmy-moyaha.webp",
-    bio:     `Jimmy is a seasoned entrepreneur and financial markets specialist with nearly a decade of active involvement in financial markets. Specialising in consulting and asset management, he focuses on alternative assets and private equity, where he leverages extensive industry insight to drive value and growth. With a career spanning roles in strategy and market expansion for numerous international firms, Jimmy has established himself as a key player in African financial services.
+    bio:     `Jimmy is an entrepreneur and seasoned financial markets specialist with a decade of active involvement in financial markets. Specialising in consulting and advisory, he focuses on alternative assets, private equity and derivatives, where he leverages extensive industry insight to drive value and growth.
 
-Beyond his work in financial markets, Jimmy is an experienced speaker and moderator, having hosted major industry platforms including the Finance Magnates Africa Summit and the FSCA Financial Crime Symposium.
+With a career spanning roles in strategy and market expansion for numerous international firms, Jimmy has established himself as a key player in African financial services. Beyond his work in financial markets, he is an experienced speaker and moderator, having hosted major international events including the Finance in Common Summit and the Finance Magnates Africa Summit.
 
-He currently hosts The SAFM Market Update, South Africa's third largest business radio show, where he provides in-depth financial insight and analysis.`
+He currently hosts The SAFM Market Update, South Africa's third-largest business radio show, where he provides in-depth financial insight and analysis.`
   },
   {
     name:    "John Lamb",

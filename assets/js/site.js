@@ -594,7 +594,7 @@ Victoria has a particular interest in the behavioural side of investing. She bel
   {
     name:    "Jimmy Moyaha",
     role:    "Financial Markets Specialist",
-    company: "The SAFM Market Update",
+    company: "",
     photo:   "jimmy-moyaha.webp",
     bio:     `Jimmy is an entrepreneur and seasoned financial markets specialist with a decade of active involvement in financial markets. Specialising in consulting and advisory, he focuses on alternative assets, private equity and derivatives, where he leverages extensive industry insight to drive value and growth.
 

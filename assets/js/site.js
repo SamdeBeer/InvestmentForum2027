@@ -90,7 +90,7 @@ He specialises in economic and financial markets research, political trend analy
 He was raised in the rural Eastern Cape village of Lupapasi and later moved to Johannesburg for his schooling. He holds a Master of Science degree in Economics from Chapman University in California, United States, and is now based full-time in South Africa.`
   },
   {
-    name:    "Prof. Adrian D. Saville",
+    name:    "Prof. Adrian Saville",
     role:    "Professor of Economics, Finance & Strategy",
     company: "Gordon Institute of Business Science",
     photo:   "adrian-saville.webp",
@@ -624,12 +624,14 @@ He holds a bachelor's degree in economics with honours from Leicester University
   },
   {
     name:    "Tarris Arnold",
-    role:    "Business Development Lead",
+    role:    "Senior Sales Lead: Africa",
     company: "Luno",
     photo:   "tarris-arnold.webp",
-    bio:     `Tarris serves as Business Development Lead at Luno, where he spearheads the firm's B2B expansion, institutional adoption, liquidity management and real-world payment partnerships across South Africa and the broader African market.
+    bio:     `Tarris helps fintechs, banks, asset managers and traders across Africa access digital assets and stablecoin infrastructure.
 
-Following Luno's acquisition of its Financial Service Provider licence from the FSCA, he has focused on onboarding corporate clients, integrating crypto tools for traditional financial advisers, and expanding merchant crypto payments.`
+As Senior Sales Lead for Africa at Luno, he leads the group's commercial and partnerships work across the continent, and additionally supports Luno's subsidiaries GTXN (cross-border payments) and BlockTower (stablecoin issuance).
+
+Previously at Founders Factory Africa and UBU Global, he advised and developed over 40 African startups.`
   },
   {
     name:    "Chetan Ramlall",
@@ -669,7 +671,7 @@ Since January 2017, Florbela has been head of Equilibrium — previously Momentu
   {
     name:    "Menzi Lukhele",
     role:    "Deputy CEO & Executive Head of Business Development",
-    company: "Taquanta",
+    company: "PPS Investments | Taquanta",
     photo:   "menzi-lukhele.webp",
     bio:     `Menzi has nearly 20 years of experience in financial services across banking and investment management. He most recently departed as a Managing Director from Citigroup's Corporate & Investment Banking business in New York, where he owned institutional relationship management — advising a portfolio of Fortune 500 corporate clients on strategic corporate finance objectives, and delivering Citi's value proposition across capital markets, lending, risk management, securities services, trade and transaction banking.
 
@@ -687,6 +689,19 @@ Alongside the business development function, he now sits on the Executive Commit
 In November 2024 Michael moved into a more specialised role within the Cash and Income team, continuing as a Quantitative Analyst, and in October 2026 he was appointed Portfolio Manager.
 
 Michael has been in the industry for six years. He holds a BSc (Hons) in Economics and Finance from the University of London and is a CFA charter holder.`
+  },
+  {
+    name:    "Nadir Thokan",
+    role:    "Head of DFM",
+    company: "Investment Solutions by Alexforbes",
+    photo:   "nadir-thokan.webp",
+    bio:     `Nadir assumed the role of Head of Investment Consulting Strategy at Alexforbes in October 2022, overseeing the research and best practice division. His expertise covers formulating default investment strategies and adapting to legislative changes affecting them, and his insights help advisers optimise the use of different investment products for both mandatory and optional investments. His work developing investment frameworks and solutions established him as an integral member of the Investment Solutions Discretionary Fund Management team.
+
+In November 2026 he became Head of DFM at Investment Solutions by Alexforbes, taking overall responsibility for the DFM's investment and IFA servicing proposition to the market.
+
+Before joining Alexforbes, Nadir spent two years at SEI Investments, a global multi-manager, advising South African clients on allocations across regional and global multi-managed portfolios. He began in the industry at 27four Investment Managers, where he spent nine years — starting as an investment analyst, progressing to investment strategist and eventually Chief Investment Officer, managing domestic and global portfolios worth approximately R30 billion. Under his leadership several unit trust portfolios were recognised for risk-adjusted performance, including Raging Bull and Morningstar awards.
+
+Nadir holds a Bachelor of Commerce (Hons) degree from the University of the Witwatersrand.`
   }
 ];
 

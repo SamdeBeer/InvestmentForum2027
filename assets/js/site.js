@@ -702,6 +702,17 @@ In November 2026 he became Head of DFM at Investment Solutions by Alexforbes, ta
 Before joining Alexforbes, Nadir spent two years at SEI Investments, a global multi-manager, advising South African clients on allocations across regional and global multi-managed portfolios. He began in the industry at 27four Investment Managers, where he spent nine years — starting as an investment analyst, progressing to investment strategist and eventually Chief Investment Officer, managing domestic and global portfolios worth approximately R30 billion. Under his leadership several unit trust portfolios were recognised for risk-adjusted performance, including Raging Bull and Morningstar awards.
 
 Nadir holds a Bachelor of Commerce (Hons) degree from the University of the Witwatersrand.`
+  },
+  {
+    name:    "Liang Du",
+    role:    "Chief Investment Officer",
+    company: "Prescient China",
+    photo:   "liang-du.webp",
+    bio:     `Liang graduated with BBusSci (Hons) and MBA degrees from the University of Cape Town, and holds the CFA and CQF designations. He grew up in Johannesburg before moving to Cape Town to study at UCT.
+
+He joined Prescient Investment Management in 2005 after graduating and helped create Prescient's first equity products. Over more than a decade at Prescient South Africa, Liang was promoted to fund manager of the Prescient Positive Return and Balanced portfolios, eventually becoming Head of Asset Allocation, responsible for asset allocation decisions across all Prescient portfolios.
+
+Liang created Prescient's China business in 2012, after Prescient became the first company in Africa to be awarded China's QFII licence. He moved to Shanghai in 2016 with the rest of the Prescient China team, where he now heads up the country unit and oversees the entire China investment function.`
   }
 ];
 

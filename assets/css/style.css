@@ -1281,7 +1281,10 @@ section{ position:relative; }
   .ag-session{ grid-template-columns:20mm minmax(0,1fr) 48mm !important; }
   /* the narrow-screen fallback also matches an A4 page, so re-assert column 3 */
   .ag-who{ grid-column:3 !important; padding-top:0 !important; }
-  .ag-who .ag-people{ flex-direction:column !important; gap:2.5mm !important; }
+  /* Every speaker list runs vertically in print, panels included. On screen the
+     panel lists wrap into two columns to save height, but on an A4 column that
+     reads as a grid of names rather than a list, so stack them all. */
+  .ag-people{ flex-direction:column !important; gap:2.5mm !important; }
   /* ONE TYPE SCALE.
      Headings and speaker names 8.5pt bold; descriptions and companies 7.5pt.
      These need !important: the screen rules for the breakaway grid are more
@@ -1321,6 +1324,20 @@ section{ position:relative; }
   .ag-col{ break-inside:avoid; }
   .ag-ct{ color:#232459 !important; font-size:8.6pt; }
   .ag-b5{ grid-template-columns:repeat(5,minmax(0,1fr)) !important; }
+  /* An A4 page is about 790 CSS px, so the ≤860px phone rules at the end of
+     this file also match when printing — and being later, they win wherever
+     the print block does not say !important. That collapses the two panel
+     halls into one stacked list and hides the venue header entirely. Re-assert
+     the printed layout here so the PDF does not depend on the window width the
+     browser happened to be at. Scoped to .ag-p2 so it cannot also catch
+     .ag-b5, which is an .ag-cols too and needs its five room columns. */
+  .ag-p2 .ag-cols{ grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+                   gap:6mm !important; }
+  /* the hall header means nothing on its own, so it travels with its panels */
+  .ag-head{ display:grid !important; padding:3mm 0 1.5mm !important;
+            break-after:avoid; }
+  .ag-col{ padding:0 !important; }
+  .ag-brow{ padding:3mm 0 !important; }
   /* a 9mm disc eats a third of a 33mm room column — names need the width more */
 
 

@@ -390,6 +390,10 @@ body.bar-in .mobile-menu{ top:calc(var(--bar-h) + var(--nav-h)); }
   transition:opacity .35s var(--ease), filter .35s var(--ease), transform .35s var(--ease);
 }
 .assoc-list li:hover img{ opacity:1; filter:none; transform:scale(1.06); }
+/* A logo supplied as a solid slab with the mark reversed out of it loses the
+   mark entirely under the grayscale/brightness wash the line marks need, so it
+   carries the dim through opacity alone. */
+.assoc-list img.is-solid{ filter:none; opacity:.88; }
 
 /* =========================================================
    SECTIONS

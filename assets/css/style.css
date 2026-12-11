@@ -346,7 +346,7 @@ body.bar-in .mobile-menu{ top:calc(var(--bar-h) + var(--nav-h)); }
   margin-bottom:24px;
 }
 /* duration is tuned to the number of logos — raise it if you add more */
-.ticker-track{ display:flex; width:max-content; animation:marquee 70s linear infinite; }
+.ticker-track{ display:flex; width:max-content; animation:marquee 82s linear infinite; }
 .ticker:hover .ticker-track{ animation-play-state:paused; }
 @keyframes marquee{ from{ transform:translate3d(0,0,0); } to{ transform:translate3d(-50%,0,0); } }
 .ticker-track ul{ display:flex; align-items:center; list-style:none; margin:0; padding:0; }
@@ -393,7 +393,8 @@ body.bar-in .mobile-menu{ top:calc(var(--bar-h) + var(--nav-h)); }
 /* A logo supplied as a solid slab with the mark reversed out of it loses the
    mark entirely under the grayscale/brightness wash the line marks need, so it
    carries the dim through opacity alone. */
-.assoc-list img.is-solid{ filter:none; opacity:.88; }
+.assoc-list img.is-solid,
+.ticker-track img.is-solid{ filter:none; opacity:.88; }
 
 /* =========================================================
    SECTIONS

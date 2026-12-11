@@ -368,6 +368,30 @@ body.bar-in .mobile-menu{ top:calc(var(--bar-h) + var(--nav-h)); }
 .ticker::after { right:0; background:linear-gradient(270deg,var(--navy),transparent); }
 
 /* =========================================================
+   ASSOCIATE SPONSORS
+   Static row in the same navy band, directly under the ticker. The marks are
+   built at 75% of the sponsor scale, so they share --w but read one tier down.
+   ========================================================= */
+.ticker{ border-bottom:0; }
+.assoc{
+  background:var(--navy);
+  border-bottom:1px solid rgba(3,237,250,.14);
+  padding:0 0 30px;
+}
+.assoc .ticker-label{ font-size:12px; margin-top:0; margin-bottom:20px; }
+.assoc-list{
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+  gap:14px 46px; list-style:none; margin:0; padding:0 26px;
+}
+.assoc-list img{
+  width:calc(var(--w) * var(--k, 1) * 1px);
+  height:auto;
+  opacity:.62; filter:grayscale(1) brightness(1.7);
+  transition:opacity .35s var(--ease), filter .35s var(--ease), transform .35s var(--ease);
+}
+.assoc-list li:hover img{ opacity:1; filter:none; transform:scale(1.06); }
+
+/* =========================================================
    SECTIONS
    ========================================================= */
 section{ position:relative; }
@@ -878,7 +902,7 @@ section{ position:relative; }
   .wrap{ padding-inline:22px; }
   .datebar{ font-size:10px; }
   .datebar-inner{ gap:10px; }
-  .ticker-track{ --k:.56; }
+  .ticker-track,.assoc-list{ --k:.56; }
   .ticker-track li{ padding-inline:14px; }
   :root{ --nav-h:76px; }
   .brand img{ height:42px; }
@@ -1200,7 +1224,7 @@ section{ position:relative; }
   .sec-bg,.sec-scrim,.sec-slide,.hero-bg,.hero-scrim,.hero-grid{ display:none !important; }
 
   /* everything except the agenda */
-  .datebar,.nav,.mobile-menu,.hero,.ticker,#about,#speakers,#archive,#cpd,
+  .datebar,.nav,.mobile-menu,.hero,.ticker,.assoc,#about,#speakers,#archive,#cpd,
   #contact,.footer,.site-footer,.hairline,.progress,.lb,.scroll-hint,.hero-dots{
     display:none !important;
   }

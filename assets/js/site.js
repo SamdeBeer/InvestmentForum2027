@@ -606,6 +606,7 @@ He currently hosts The SAFM Market Update, South Africa's third-largest business
     name:    "John Lamb",
     role:    "Equity Investment Director",
     company: "Capital Group",
+    partner: "Lumen Asset Management",
     photo:   "john-lamb.webp",
     bio:     `John is an equity investment director at Capital Group. He has 10 years of industry experience and has been with Capital Group for 7 years. Prior to joining Capital, John worked as a strategic product management associate at BlackRock.
 
@@ -613,8 +614,9 @@ He holds a bachelor's degree in economics and management from the University of 
   },
   {
     name:    "Richard Carlyle",
-    role:    "Equity Investment Director & Portfolio Strategy Manager",
+    role:    "Equity Investment Director",
     company: "Capital Group",
+    partner: "Lumen Asset Management",
     photo:   "richard-carlyle.webp",
     bio:     `Richard is an equity investment director at Capital Group. He has 44 years of investment industry experience and has been with Capital Group for 20 years.
 
@@ -671,7 +673,8 @@ Since January 2017, Florbela has been head of Equilibrium — previously Momentu
   {
     name:    "Menzi Lukhele",
     role:    "Deputy CEO & Executive Head of Business Development",
-    company: "PPS Investments | Taquanta",
+    company: "Taquanta",
+    partner: "Lumen Asset Management",
     photo:   "menzi-lukhele.webp",
     bio:     `Menzi has nearly 20 years of experience in financial services across banking and investment management. He most recently departed as a Managing Director from Citigroup's Corporate & Investment Banking business in New York, where he owned institutional relationship management — advising a portfolio of Fortune 500 corporate clients on strategic corporate finance objectives, and delivering Citi's value proposition across capital markets, lending, risk management, securities services, trade and transaction banking.
 
@@ -985,7 +988,7 @@ Liang created Prescient's China business in 2012, after Prescient became the fir
         <span class="co">${[sp.role, sp.company].filter(Boolean).join(", ")}</span>
       </span>`;
     // haystack for the search box, built once rather than on every keystroke
-    btn.dataset.find = fold([sp.name, sp.role, sp.company].filter(Boolean).join(" "));
+    btn.dataset.find = fold([sp.name, sp.role, sp.company, sp.partner].filter(Boolean).join(" "));
     btn.addEventListener("click", () => openLB(i));
     grid.appendChild(btn);
   });
@@ -1062,6 +1065,11 @@ Liang created Prescient's China business in 2012, after Prescient became the fir
     $("#lbName").textContent = sp.name;
     $("#lbRole").textContent = sp.role;
     $("#lbCo").textContent   = sp.company;
+    /* Some speakers appear courtesy of a distributor rather than their own
+       firm, so the line only renders when that relationship exists. */
+    const lbPartner = $("#lbPartner");
+    lbPartner.textContent = sp.partner ? `Speaking in partnership with ${sp.partner}` : "";
+    lbPartner.hidden = !sp.partner;
     $("#lbBio").innerHTML    = renderBio(sp.bio);
 
     lastFocus = document.activeElement;
